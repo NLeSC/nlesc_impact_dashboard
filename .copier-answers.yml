@@ -1,0 +1,30 @@
+# Changes here will be overwritten by Copier
+SelectCitation:
+- AddCitationFile_flag
+SelectCodeQualityFeatures:
+- AddLocalTests_flag
+- SelectGitHubActions_flag
+- AddLinting_flag
+SelectCommunityFeatures: []
+SelectDocumentationFeatures:
+- AddOnlineDocumentation_flag
+- AddGitHubActionDocumentation_flag
+SelectGitHubActions:
+- AddGitHubActionBuild_flag
+SelectPublishReleaseFeatures:
+- SelectCitation_flag
+- AddChangeLog_flag
+_commit: 0.6.1
+_src_path: https://github.com/nlesc/python-template.git
+copyright_holder: Netherlands eScience Center
+email: g.vandenoord@esciencecenter.nl
+full_name: Gijs van den Oord
+github_organization: NLeSC
+keywords: dashboard, research impact
+license: Apachev2
+package_name: nlesc_impact_dashboard
+package_short_description: Displays impact key performance indicators for the Netherlands
+    eScience Center, based on self-reported project output in the research software
+    directory (RSD) and metadata retrieved from OpenAlex
+template_profile: recommended
+version: 0.1.0

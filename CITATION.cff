@@ -1,0 +1,15 @@
+# YAML 1.2
+---
+cff-version: "1.2.0"
+title: "nlesc_impact_dashboard"
+authors:
+  - family-names: Oord
+    given-names: Gijs
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+date-released: 2026-12-11
+version: "0.1.0"
+repository-code: "https://github.com/NLeSC/nlesc_impact_dashboard"
+keywords:
+  - "dashboard"
+  - " research impact"
+message: "If you use this software, please cite it using these metadata."
