@@ -22,7 +22,9 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
-dependencies = []
+dependencies = [
+    "pandas>=1.5",
+]
 description = "Displays impact key performance indicators for the Netherlands eScience Center, based on self-reported project output in the research software directory (RSD) and metadata retrieved from OpenAlex"
 keywords = ["dashboard"," research impact"]
 license = {file = "LICENSE"}
@@ -51,6 +53,8 @@ docs = [
     "sphinx-autoapi",
     "myst_parser",
 ]
+openai = ["openai>=1.0"]
+copilot = ["microsoft-copilot-sdk"]
 publishing = [
     "build",
     "twine",
