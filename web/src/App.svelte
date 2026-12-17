@@ -1,4 +1,5 @@
 <script lang="ts">
+  import dashboardBackground from '../rsd-wordpress-plugin-thumb.svg';
   import BarChart from './lib/BarChart.svelte';
   import PieChart from './lib/PieChart.svelte';
   import { ITEM_TYPES, dataByYear, totalCounts } from './lib/data';
@@ -28,49 +29,53 @@
   const pieTitle = $derived(`Outputs per type (${selectedYear ?? 'all years'})`);
 </script>
 
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="brand" href="https://www.esciencecenter.nl/" aria-label="Netherlands eScience Center home">
-      <span class="brand-country">Netherlands</span>
-      <span class="brand-name">eScience Center</span>
-    </a>
-    <h1>Impact Dashboard</h1>
-  </div>
-</header>
-
-<main>
-  <div class="year-picker" aria-label="Year">
-    <span>Year</span>
-    <div class="year-buttons" role="group" aria-label="Select year">
-      <button type="button" aria-pressed={selectedYear === null} onclick={() => (selectedYear = null)}>All years</button>
-      {#each years as year}
-        <button type="button" aria-pressed={selectedYear === year} onclick={() => (selectedYear = year)}>{year}</button>
-      {/each}
+<div class="page" style={`--page-background: url("${dashboardBackground}")`}>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="https://www.esciencecenter.nl/" aria-label="Netherlands eScience Center home">
+        <img
+          class="brand-logo"
+          src={`${import.meta.env.BASE_URL}netherlands-escience-center-logo-RGB-1024x282.png`}
+          alt="Netherlands eScience Center"
+        />
+      </a>
+      <h1>Impact Dashboard</h1>
     </div>
-  </div>
+  </header>
 
-  <section class="grid">
-    {#each ITEM_TYPES as type}
-      <BarChart
-        title={itemTypeLabels[type]}
-        {years}
-        values={years.map((y) => dataByYear[y][type])}
-        color={colors[type]}
-        {selectedYear}
-        onselect={(year) => (selectedYear = year)}
+  <main>
+    <div class="year-picker" aria-label="Year">
+      <span>Year</span>
+      <div class="year-buttons" role="group" aria-label="Select year">
+        {#each years as year}
+          <button type="button" aria-pressed={selectedYear === year} onclick={() => (selectedYear = year)}>{year}</button>
+        {/each}
+      </div>
+    </div>
+
+    <section class="grid">
+      {#each ITEM_TYPES as type}
+        <BarChart
+          title={itemTypeLabels[type]}
+          {years}
+          values={years.map((y) => dataByYear[y][type])}
+          color={colors[type]}
+          {selectedYear}
+          onselect={(year) => (selectedYear = year)}
+        />
+      {/each}
+    </section>
+
+    <section class="pie">
+      <PieChart
+        title={pieTitle}
+        labels={ITEM_TYPES.map((type) => itemTypeLabels[type])}
+        values={ITEM_TYPES.map((t) => pieCounts[t])}
+        colors={ITEM_TYPES.map((t) => colors[t])}
       />
-    {/each}
-  </section>
-
-  <section class="pie">
-    <PieChart
-      title={pieTitle}
-      labels={ITEM_TYPES.map((type) => itemTypeLabels[type])}
-      values={ITEM_TYPES.map((t) => pieCounts[t])}
-      colors={ITEM_TYPES.map((t) => colors[t])}
-    />
-  </section>
-</main>
+    </section>
+  </main>
+</div>
 
 <style>
   :global(:root) {
@@ -85,10 +90,21 @@
   }
 
   :global(body) {
-    font-family: system-ui, sans-serif;
+    font-family: 'Assistant', system-ui, sans-serif;
     margin: 0;
     background: #f5fbfd;
     color: var(--ink);
+  }
+  .page {
+    min-height: 100vh;
+    background-color: #f5fbfd;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 20%)),
+      var(--page-background);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
   }
   .masthead {
     border-top: 5px solid var(--brand-blue);
@@ -105,23 +121,15 @@
     gap: 1rem;
   }
   .brand {
-    display: flex;
-    flex-direction: column;
-    border-left: 4px solid var(--brand-orange);
-    padding-left: 0.75rem;
-    line-height: 1.1;
+    display: block;
+    line-height: 0;
     text-decoration: none;
   }
-  .brand-country {
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .brand-name {
-    color: var(--brand-blue-dark);
-    font-size: 1.3rem;
-    font-weight: 750;
+  .brand-logo {
+    display: block;
+    width: clamp(180px, 24vw, 260px);
+    max-width: 100%;
+    height: auto;
   }
   h1 {
     margin: 0;
@@ -176,6 +184,9 @@
   }
 
   @media (max-width: 480px) {
+    .page {
+      background-attachment: scroll;
+    }
     .masthead-inner {
       align-items: flex-start;
       flex-direction: column;
